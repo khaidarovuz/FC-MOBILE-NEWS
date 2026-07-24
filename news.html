@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Yangiliklar — FC Mobile UZ{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>📰 Yangiliklar</h1>
+    <p>FC Mobile bo'yicha eng so'nggi yangiliklar</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for item in items %}
+      <article class="card">
+        <div class="card-tag">{{ item.category }}</div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.content }}</p>
+        <span class="card-date">📅 {{ item.created_at[:10] }}</span>
+      </article>
+      {% else %}
+      <p class="empty">Yangiliklar hozircha mavjud emas.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Qo'llanmalar — FC Mobile UZ{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>📚 Qo'llanmalar</h1>
+    <p>FC Mobile bo'yicha foydali qo'llanmalar va maslahatlar</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="guides-list">
+      {% for item in items %}
+      <article class="guide-card">
+        <div class="guide-cat">{{ item.category or 'Umumiy' }}</div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.content }}</p>
+        <span class="card-date">📅 {{ item.created_at[:10] }}</span>
+      </article>
+      {% else %}
+      <p class="empty">Qo'llanmalar hozircha mavjud emas.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

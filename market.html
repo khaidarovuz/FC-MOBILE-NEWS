@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Market — FC Mobile UZ{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>📈 Market</h1>
+    <p>FC Mobile market yangiliklari va narxlari</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for item in items %}
+      <article class="card">
+        <h3>{{ item.title }}</h3>
+        {% if item.price %}<div class="price-tag">💰 {{ item.price }}</div>{% endif %}
+        {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+        {% if item.category %}<span class="card-tag">{{ item.category }}</span>{% endif %}
+      </article>
+      {% else %}
+      <p class="empty">Market ma'lumotlari hozircha mavjud emas.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

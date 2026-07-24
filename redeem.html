@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Redeem Kodlar — FC Mobile UZ{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>🎁 Redeem Kodlar</h1>
+    <p>Faol redeem kodlarni kiriting va mukofotlarga ega bo'ling!</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2">
+      {% for item in items %}
+      <article class="card redeem-card">
+        <div class="code-block">
+          <code>{{ item.code }}</code>
+          <button class="copy-btn" data-code="{{ item.code }}" title="Nusxa olish">📋</button>
+        </div>
+        <p>{{ item.description or '' }}</p>
+        <div class="reward-badge">🎀 {{ item.reward or 'Mukofot' }}</div>
+        {% if item.expires_at %}
+        <span class="card-date">⏳ Muddat: {{ item.expires_at }}</span>
+        {% endif %}
+      </article>
+      {% else %}
+      <p class="empty">Hozircha aktiv redeem kod yo'q.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

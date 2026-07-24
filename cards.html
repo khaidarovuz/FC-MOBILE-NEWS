@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Kartalar — FC Mobile UZ{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>👥 Kartalar</h1>
+    <p>FC Mobile'dagi eng yaxshi o'yinchi kartalar</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for item in items %}
+      <article class="card player-card">
+        <div class="rating-badge">{{ item.rating or '?' }}</div>
+        <h3>{{ item.name }}</h3>
+        <div class="card-meta">
+          <span class="pos-badge">{{ item.position or '?' }}</span>
+          <span class="type-badge">{{ item.card_type or '?' }}</span>
+        </div>
+        {% if item.description %}
+        <p>{{ item.description }}</p>
+        {% endif %}
+      </article>
+      {% else %}
+      <p class="empty">Kartalar hozircha mavjud emas.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

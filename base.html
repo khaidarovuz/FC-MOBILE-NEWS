@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="FC Mobile Uzbekistan — eng yangi yangiliklar, eventlar, redeem kodlar va ko'proq."/>
+  <meta name="keywords" content="FC Mobile, Uzbekistan, yangiliklar, redeem, kartalar, turnir"/>
+  <meta property="og:title" content="FC Mobile Uzbekistan"/>
+  <meta property="og:description" content="FC Mobile UZ — rasmiy hamjamiyat sayti"/>
+  <meta property="og:type" content="website"/>
+  <title>{% block title %}FC Mobile UZ{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <span class="logo-icon">⚽</span>
+      <span>FC Mobile <em>UZ</em></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="/">Bosh sahifa</a>
+      <a href="/news">Yangiliklar</a>
+      <a href="/events">Eventlar</a>
+      <a href="/redeem">Redeem</a>
+      <a href="/cards">Kartalar</a>
+      <a href="/market">Market</a>
+      <a href="/guides">Qo'llanmalar</a>
+      <a href="/tournaments">Turnirlar</a>
+      <a href="/contact">Aloqa</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Dark/Light mode">🌙</button>
+      <a href="https://t.me/fcmobile_uz_bot" target="_blank" class="btn-tg">Telegram Bot</a>
+      <button class="burger" id="burger" aria-label="Menyu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="logo-icon">⚽</span>
+      <span>FC Mobile <em>UZ</em></span>
+      <p>Eng yaxshi FC Mobile hamjamiyati</p>
+    </div>
+    <div class="footer-links">
+      <h4>Sahifalar</h4>
+      <a href="/news">Yangiliklar</a>
+      <a href="/events">Eventlar</a>
+      <a href="/redeem">Redeem kodlar</a>
+      <a href="/tournaments">Turnirlar</a>
+    </div>
+    <div class="footer-links">
+      <h4>Boshqalar</h4>
+      <a href="/cards">Kartalar</a>
+      <a href="/market">Market</a>
+      <a href="/guides">Qo'llanmalar</a>
+      <a href="/contact">Aloqa</a>
+    </div>
+    <div class="footer-social">
+      <h4>Ijtimoiy tarmoqlar</h4>
+      <a href="https://t.me/fcmobile_uz_bot" target="_blank" class="btn-tg sm">✈ Telegram Bot</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 FC Mobile Uzbekistan. Barcha huquqlar himoyalangan.</p>
+  </div>
+</footer>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

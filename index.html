@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}FC Mobile UZ — Bosh sahifa{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="eyebrow">Rasmiy O'zbekiston hamjamiyati</span>
+      <h1>FC Mobile <br><em>Uzbekistan</em></h1>
+      <p>Eng yangi yangiliklar, eventlar, redeem kodlar, karta yangilanishlari va turnirlar — barchasi bir joyda.</p>
+      <div class="hero-cta">
+        <a href="https://t.me/fcmobile_uz_bot" target="_blank" class="btn-tg lg">✈ Telegram Bot</a>
+        <a href="/news" class="btn-outline">Yangiliklar →</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num">99+</span>
+        <span class="stat-label">Eng yaxshi kartalar</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Redeem kodlar</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">24/7</span>
+        <span class="stat-label">Yangilanib turadi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>📰 So'nggi Yangiliklar</h2>
+      <a href="/news" class="see-all">Hammasi →</a>
+    </div>
+    <div class="grid grid-3">
+      {% for item in news %}
+      <article class="card">
+        <div class="card-tag">{{ item.category }}</div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.content[:120] }}{% if item.content|length > 120 %}...{% endif %}</p>
+        <span class="card-date">📅 {{ item.created_at[:10] }}</span>
+      </article>
+      {% else %}
+      <p class="empty">Yangiliklar hozircha mavjud emas.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>🎮 Aktiv Eventlar</h2>
+      <a href="/events" class="see-all">Hammasi →</a>
+    </div>
+    <div class="grid grid-2">
+      {% for item in events %}
+      <article class="card event-card">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description[:150] }}{% if item.description|length > 150 %}...{% endif %}</p>
+        {% if item.start_date %}
+        <span class="badge">📅 {{ item.start_date }} — {{ item.end_date or '?' }}</span>
+        {% endif %}
+      </article>
+      {% else %}
+      <p class="empty">Hozircha aktiv event yo'q.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="container cta-inner">
+    <h2>Hamjamiyatga qo'shiling!</h2>
+    <p>Telegram botimizda yangiliklar, eventlar va redeem kodlardan birinchi bo'lib xabardor bo'ling.</p>
+    <a href="https://t.me/fcmobile_uz_bot" target="_blank" class="btn-tg lg">✈ Botga o'tish</a>
+  </div>
+</section>
+
+{% endblock %}

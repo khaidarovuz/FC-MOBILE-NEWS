@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Eventlar — FC Mobile UZ{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>🎮 Eventlar</h1>
+    <p>Joriy va kelayotgan FC Mobile eventlari</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2">
+      {% for item in items %}
+      <article class="card event-card">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        {% if item.start_date %}
+        <span class="badge">📅 {{ item.start_date }} — {{ item.end_date or '?' }}</span>
+        {% endif %}
+      </article>
+      {% else %}
+      <p class="empty">Hozircha aktiv event yo'q.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
